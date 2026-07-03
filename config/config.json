@@ -1,0 +1,4 @@
+{
+    "ConnectionString" :"host= port= dbname= user= password= sslmode=",
+    "RestApiServerPort" :"8080"
+}
