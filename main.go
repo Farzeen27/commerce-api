@@ -3,8 +3,10 @@ package main
 import (
 	"commerce-api/common"
 	controllers "commerce-api/controllers"
+	repos "commerce-api/repository"
 	"commerce-api/router"
 	"commerce-api/scheduler"
+	"commerce-api/services"
 	"os"
 
 	"github.com/gin-gonic/gin"
@@ -30,16 +32,49 @@ func main() {
 	common.InitFirebase()
 	go scheduler.StartScheduler()
 
-	router.UserRoutes(r, &controllers.UserRestApi{})
-	router.ProductRoutes(r, &controllers.ProductRestApi{})
-	router.CategoryRoutes(r, &controllers.CategoryRestApi{})
-	router.BannerRoutes(r, &controllers.BannerRestApi{})
-	router.WishlistRoutes(r, &controllers.WishlistRestApi{})
-	router.CartRoutes(r, &controllers.CartRestApi{})
-	router.OrderRoutes(r, &controllers.OrderRestApi{})
-	router.CollectionRoutes(r, &controllers.CollectionRestApi{})
-	router.AddressRoutes(r, &controllers.AddressRestApi{})
-	router.ReviewRoutes(r, &controllers.ReviewRestApi{})
+	addressRepo := &repos.AddressRepository{}
+	bannerRepo := &repos.BannerRepository{}
+	cartRepo := &repos.CartRepository{}
+	categoryRepo := &repos.CategoryRepository{}
+	collectionRepo := &repos.CollectionRepository{}
+	orderRepo := &repos.OrderRepository{}
+	productRepo := &repos.ProductRepository{}
+	reviewRepo := &repos.ReviewRepository{}
+	userRepo := &repos.UserRepository{}
+	wishlistRepo := &repos.WishlistRepository{}
+
+	addressService := &services.AddressServices{AddressRepo: addressRepo}
+	bannerService := &services.BannerServices{BannerRepo: bannerRepo}
+	cartService := &services.CartServices{CartRepo: cartRepo}
+	categoryService := &services.CategoryServices{CategoryRepo: categoryRepo}
+	collectionService := &services.CollectionServices{CollectionRepo: collectionRepo}
+	orderService := &services.OrderServices{OrderRepo: orderRepo}
+	productService := &services.ProductServices{ProductRepo: productRepo}
+	reviewService := &services.ReviewServices{ReviewRepo: reviewRepo}
+	userService := &services.UserServices{UserRepo: userRepo}
+	wishlistService := &services.WishlistServices{WishlistRepo: wishlistRepo}
+
+	addressController := &controllers.AddressRestApi{AddressService: addressService}
+	bannerController := &controllers.BannerRestApi{BannerService: bannerService}
+	cartController := &controllers.CartRestApi{CartService: cartService}
+	categoryController := &controllers.CategoryRestApi{CategoryService: categoryService}
+	collectionController := &controllers.CollectionRestApi{CollectionService: collectionService}
+	orderController := &controllers.OrderRestApi{OrderService: orderService}
+	productController := &controllers.ProductRestApi{ProductService: productService}
+	reviewController := &controllers.ReviewRestApi{ReviewService: reviewService}
+	userController := &controllers.UserRestApi{UserService: userService, FireBaseApp: common.FirebaseApp}
+	wishlistController := &controllers.WishlistRestApi{WishlistService: wishlistService}
+
+	router.UserRoutes(r, userController)
+	router.ProductRoutes(r, productController)
+	router.CategoryRoutes(r, categoryController)
+	router.BannerRoutes(r, bannerController)
+	router.WishlistRoutes(r, wishlistController)
+	router.CartRoutes(r, cartController)
+	router.OrderRoutes(r, orderController)
+	router.CollectionRoutes(r, collectionController)
+	router.AddressRoutes(r, addressController)
+	router.ReviewRoutes(r, reviewController)
 	router.HealthRoutes(r)
 
 	// address := ServIP + ":" + common.Config.RestApiServerPort
