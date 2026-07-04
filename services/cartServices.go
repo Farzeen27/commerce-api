@@ -10,7 +10,6 @@ import (
 type ICartServices interface {
 	Create(Obj *domain.CartPayload) (*domain.CartResponse, error)
 	Update(Obj *domain.CartPayload) (*domain.CartResponse, error)
-	Delete(Id string) (*domain.CartResponse, error)
 	GetAllByUserId(UserId string) []domain.CartPayload
 }
 

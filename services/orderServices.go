@@ -17,7 +17,6 @@ import (
 
 type IOrderServices interface {
 	Create(Obj *domain.OrderPayload) (*domain.OrderResponse, error)
-	Delete(Id string) (*domain.OrderResponse, error)
 	VerifyPayment(Obj *domain.VerifyOrderRequest) (*domain.OrderResponse, error)
 	UpdateDeliveryStatus(Obj *domain.OrderRequest) (*domain.OrderResponse, error)
 	Cancel(Obj *domain.OrderRequest) (*domain.OrderResponse, error)
